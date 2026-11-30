@@ -1,1 +1,1 @@
-/application1/google-cloud-sdk/bin/gcloud auth activate-service-account --key-file=/application1/service_account.json
+/application1/google-cloud-sdk/bin/gcloud storage ls gs://jarvis_optio/

@@ -1,1 +1,1 @@
-cat /application1/sajjna8/tfy_triton_work/aal_triton_stage/triton_repo/rt-aal-upg-leads-v1/config.pbtxt
+history | grep -E 'tritonserver|model-repository' | tail -15

@@ -1,1 +1,1 @@
-du -sh /application1/sajjna8/tfy_triton_work/aal_triton_stage/triton_repo/rt-aal-upg-leads-v1/
+/application1/google-cloud-sdk/bin/gcloud storage ls gs://jarvis_optio/jarvis-np/triton/rt-aal-upg-leads-v1/

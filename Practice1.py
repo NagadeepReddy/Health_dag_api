@@ -1,3 +1,1 @@
-find /application1 -maxdepth 1 -iname 'cta*' -o -maxdepth 1 -iname 'bplan*'
-du -sh /application1/sajjna8/max_archive
-p ps --format '{{.Names}}'
+cat /application1/sajjna8/tfy_triton_work/aal_triton_stage/triton_repo/rt-aal-upg-leads-v1/1/config/torch_model_params.json

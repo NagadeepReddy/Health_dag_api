@@ -1,1 +1,1 @@
-I tried from the remote instance 10.119.98.21 using `/application1/chellsr/workspace/kubeconfig/service-account-key.json`, but authentication fails with Invalid JWT Signature. Are you using the same key and GCS path `gs://jarvis_optio/jarvis-np/`?
+oaky

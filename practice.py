@@ -1,6 +1,3 @@
-mkdir -p /application1/sajjna8/max_archive
+export CLOUDSDK_CONFIG="$(mktemp -d /application1/sajjna8/tfy_triton_work/.gcloud-aal.XXXXXX)"
 
-find /application1 -maxdepth 1 -type f \
-\( -name 'CTA_MAX_*' -o -name 'cta_*' \
--o -name 'BPLAN_MAX_*' -o -name 'bplan_fresh_handoff_response.json' \) \
--exec mv -vn -t /application1/sajjna8/max_archive/ -- {} +
+/application1/google-cloud-sdk/bin/gcloud auth activate-service-account --key-file=/application1/chellsr/workspace/kubeconfig/service-account-key.json

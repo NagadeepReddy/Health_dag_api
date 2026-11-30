@@ -1,1 +1,4 @@
-history | grep 'model-repository' | tail -5
+podman --root /application1/podman/storage \
+--runroot /run/containers/storage \
+container inspect aal-triton-check \
+--format '{{.Path}} {{json .Args}}'

@@ -1,3 +1,2 @@
-podman --root /application1/podman/storage \
---runroot /run/containers/storage \
-stop aal-tfy-startup-check
+skopeo inspect --format '{{.Digest}}' \
+docker://ienv-docker-np.oneartifactoryci.verizon.com/jarvis/seldonv2/tfy-model-downloader:0.1.18

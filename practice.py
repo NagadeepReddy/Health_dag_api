@@ -1,1 +1,1 @@
-podman --root /application1/podman/storage --runroot /run/containers/storage inspect c5c45c88891a --format '{{.Config.Env}}'
+podman --root /application1/podman/storage --runroot /run/containers/storage run --rm --pull=never --network=none --entrypoint python3 c5c45c88891a --version

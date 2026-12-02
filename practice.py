@@ -1,3 +1,1 @@
-cat rt-aal-upg-lead-v1/artifacts/baseImage/Dockerfile
-
-cat rt-aal-upg-lead-v1/artifacts/baseImage/requirements.txt
+podman --root /application1/podman/storage --runroot /run/containers/storage images | grep -i triton

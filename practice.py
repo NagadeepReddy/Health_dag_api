@@ -1,5 +1,1 @@
-grep -RhE '^(import|from) ' /application1/sajjna8/tfy_triton_work/aal_triton_stage/triton_repo --include='*.py' | sort -u
-
-
-
-grep -RhE '^[[:space:]]*(import|from) ' /application1/sajjna8/tfy_triton_work/aal_triton_stage/triton_repo --include='*.py' | sort -u
+podman --root /application1/podman/storage --runroot /run/containers/storage inspect c5c45c88891a --format '{{.Config.Env}}'

@@ -1,1 +1,1 @@
-podman --root /application1/podman/storage --runroot /run/containers/storage run --rm --pull=never --network=none --entrypoint python3 c5c45c88891a -m pip list | grep -Ei 'numpy|pandas|torch|transformers|typing.extensions'
+mkdir -p /application1/sajjna8/tfy_triton_work/aal_image_build

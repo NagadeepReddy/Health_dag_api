@@ -1,1 +1,1 @@
-podman --root /application1/podman/storage --runroot /run/containers/storage history --no-trunc 8a501d7e7a40 | grep -Ei 'FROM|24.09|requirements.txt|pip install' | cut -c1-250
+git -C /application1/sajjna8/rt-pzaas-cta-offers-v1 show triton:artifacts/baseImage/Dockerfile.triton

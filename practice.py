@@ -1,1 +1,1 @@
-git -C /application1/sajjna8/rt-pzaas-cta-offers-v1 show triton:artifacts/baseImage/Dockerfile.triton
+skopeo inspect --format '{{.Digest}}' docker://ienv-docker-np.oneartifactoryci.verizon.com/jarvis/triton/tritonserver:24.09-py3

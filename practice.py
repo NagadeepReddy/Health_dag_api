@@ -1,1 +1,1 @@
-cat /application1/sajjna8/tfy_triton_work/aal_image_build/Dockerfile
+du -h --max-depth=1 /application1/sajjna8 2>/dev/null | sort -hr | head -15

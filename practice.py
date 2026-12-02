@@ -1,1 +1,1 @@
-printf '%s\n' '--extra-index-url https://download.pytorch.org/whl/cpu' 'numpy==1.26.4' 'pandas==2.0.3' 'torch==2.9.1+cpu' 'transformers==4.57.3' > /application1/sajjna8/tfy_triton_work/aal_image_build/requirements.txt
+cat /application1/sajjna8/tfy_triton_work/aal_image_build/requirements.txt

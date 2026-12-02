@@ -1,3 +1,1 @@
-podman --root /application1/podman/storage \
---runroot /run/containers/storage \
-stop aal-triton-nomount-check
+sh -c 'set -eu; test -f "$MODEL_PATH/config.pbtxt"; test -d "$MODEL_PATH/1"; repo=$(mktemp -d /tmp/aal-repo.XXXXXX); ln -s "$MODEL_PATH" "$repo/rt-aal-upg-leads-v1"; exec tritonserver --model-repository="$repo" --log-verbose=0'

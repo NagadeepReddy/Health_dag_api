@@ -1,1 +1,1 @@
-Hi Sriram, the dedicated AAL image is built, locally validated and pushed to Artifactory. After resubmitting, it's still Initializing with no pods or applied K8S manifest. Could you check the TF deployment processing?
+okay

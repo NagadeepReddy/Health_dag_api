@@ -1,1 +1,1 @@
-skopeo inspect --format '{{.Digest}}' docker://ienv-docker-np.oneartifactoryci.verizon.com/jarvis/nvidia/tritonserver:rt-aal-upg-leads-v1-triton
+podman --root /application1/podman/storage --runroot /run/containers/storage tag localhost/rt-aal-upg-leads-v1-triton:dev ienv-docker-np.oneartifactoryci.verizon.com/jarvis/nvidia/tritonserver:rt-aal-upg-leads-v1-triton

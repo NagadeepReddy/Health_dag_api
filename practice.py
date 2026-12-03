@@ -1,6 +1,1 @@
-watch -n 2 df -h /application1 /tmp
-
-
-
-
-podman --root /application1/podman/storage --runroot /run/containers/storage build --pull=never --layers=true -t localhost/rt-aal-upg-leads-v1-triton:dev /application1/sajjna8/tfy_triton_work/aal_image_build
+podman --root /application1/podman/storage --runroot /run/containers/storage run --rm --pull=never --network=none --entrypoint python3 localhost/rt-aal-upg-leads-v1-triton:dev -c "import torch, transformers, numpy, pandas; print(torch.__version__, transformers.__version__, numpy.__version__, pandas.__version__)"

@@ -1,1 +1,1 @@
-curl -I --proxy http://proxy.ebiz.verizon.com:80 --max-time 20 https://download.pytorch.org/whl/cpu/torch/
+podman --root /application1/podman/storage --runroot /run/containers/storage run --rm --pull=never --entrypoint curl c5c45c88891a -I --proxy http://proxy.ebiz.verizon.com:80 --max-time 20 https://pypi.org/simple/pandas/

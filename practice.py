@@ -1,1 +1,1 @@
-cat /application1/sajjna8/tfy_triton_work/aal_image_build/Dockerfile
+curl -I --proxy http://proxy.ebiz.verizon.com:80 --max-time 20 https://pypi.org/simple/pandas/

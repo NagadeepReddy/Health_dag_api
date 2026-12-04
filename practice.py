@@ -1,5 +1,5 @@
-for f in artifacts/v1.25/core-artifact/*.pt; do
-    cmp -s "$f" "$DST/1/core-artifact/$(basename "$f")" \
-    && echo "PASS: $(basename "$f")" \
-    || echo "FAIL: $(basename "$f")"
-done
+BUILD_TMP=$(mktemp -d /application/sajjna8/tfy_triton_work/.podman-tmp.XXXXXX)
+
+TMPDIR="$BUILD_TMP" podman pull nvcr.io/nvidia/tritonserver:24.09-py3
+
+df -h /application

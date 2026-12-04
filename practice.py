@@ -1,2 +1,3 @@
-diff -qr -x '__pycache__' -x '*.pyc' "$SRC" "$DST"
-du -sh "$DST"
+git add -- artifacts/v1.4-triton/
+git diff --cached --stat
+git status --short --branch

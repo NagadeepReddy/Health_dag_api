@@ -1,7 +1,7 @@
-rsync -acni \
---exclude='__pycache__' \
---exclude='.ipynb_checkpoints' \
---exclude='pipeline_test.py' \
---exclude='*.pt' \
-artifacts/v1.25/{config,core-artifact,utils} \
-"$DST/1/"
+mkdir -p artifacts/baseImage-triton
+
+cp -n ../abandoned_cart_image_build/{Dockerfile,requirements.txt} \
+artifacts/baseImage-triton/
+
+ls -lh artifacts/baseImage-triton/
+git status --short --branch

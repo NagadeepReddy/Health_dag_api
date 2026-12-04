@@ -1,7 +1,6 @@
-git --no-pager diff --cached --check -- \
-artifacts/baseImage-triton/ \
-"$DST/1/model.py" \
-"$DST/config.pbtxt" \
-"$DST/test_triton_client.py"
+rsync -a \
+--exclude='.ipynb_checkpoints' \
+--exclude='__pycache__' \
+artifacts/v1.25/lookup "$DST/1/"
 
-df -h /application1
+du -sh "$DST/1/lookup"

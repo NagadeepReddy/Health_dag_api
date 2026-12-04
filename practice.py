@@ -1,3 +1,2 @@
-SRC=../aal_triton_stage/triton_repo/rt-aal-upg-leads-v1
-du -ah "$SRC" | sort -h | tail -15
-find "$SRC" -type l -ls
+git ls-files artifacts/v1.4/core-artifact/
+git check-attr filter -- artifacts/v1.4/core-artifact/model_2.pt

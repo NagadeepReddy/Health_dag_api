@@ -1,9 +1,10 @@
-chmod 755 "${DST:?}"
-
-find "$DST/1" -type d -exec chmod 755 {} +
-find "$DST/1" -type f -exec chmod 644 {} +
-
-chmod 644 "$DST/config.pbtxt"
-
-ls -ld "$DST/1/core-artifact"
-ls -l "$DST/1/core-artifact/pipeline.py"
+podman run --rm --pull=never --network none \
+--cpus=2 --memory=6g \
+-e HF_HOME=/tmp/hf-cache \
+-e HF_HUB_OFFLINE=1 \
+-e TRANSFORMERS_OFFLINE=1 \
+-e torchThread=2 \
+-v "${DST:?}/1:/model:ro" \
+--entrypoint python3 \
+localhost/rt-abandoned-cart-leads-v1-triton:v1.25 \
+-c 'import sys; sys.path.insert(0,"/model/core-artifact"); from pipeline import pipeline; p=pipeline(); p.load(); assert p.loaded; print("MODEL LOAD PASS")'

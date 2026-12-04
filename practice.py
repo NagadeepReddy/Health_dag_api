@@ -1,1 +1,1 @@
-gs://jarvis_optio/jarvis-np/triton/rt-abandoned-cart-leads-v1/
+python3 -c "from google.cloud import storage; print('GCS SDK PASS')"

@@ -1,7 +1,4 @@
-test ! -e "$DST/test_triton_client.py" &&
-install -m 600 \
--o "$(stat -c %u "$DST/1/model.py")" \
--g "$(stat -c %g "$DST/1/model.py")" \
-/test_triton_client.py "$DST/test_triton_client.py"
+cd /application1/sajjna8/tfy_triton_work/rt-abandoned-cart-leads-v1
 
-ls -ln "$DST/test_triton_client.py"
+git status --short --branch
+df -h /application1

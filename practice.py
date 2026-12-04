@@ -1,2 +1,1 @@
-git commit -m "Add Triton migration artifacts for AAL v1.4"
-git status --short --branch
+Triton artifacts pushed to GitLab triton branch (v1.4-triton). Docker image pushed to Artifactory and GCS artifacts verified. TFY deployment pending due to infrastructure/network policy blocker. Final deployment testing pending.

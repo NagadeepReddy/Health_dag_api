@@ -1,2 +1,3 @@
-python3 -m py_compile "$DST/1/model.py" && echo "Syntax PASS"
-cat "$DST/config.pbtxt"
+ls -lh ../aal_image_build/
+cat ../aal_image_build/Dockerfile
+df -h /application1

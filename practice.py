@@ -1,1 +1,1 @@
-du -sh /application1/sajjna8/tfy_triton_work/*
+du -sh /application1/sajjna8/* | sort -h

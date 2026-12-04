@@ -1,7 +1,20 @@
-SRC=/application1/sajjna8/tfy_triton_work/rt-abandoned-cart-leads-v1/artifacts/v1.25
+GC=/application1/google-cloud-sdk/bin/gcloud
 
-DST=/application1/sajjna8/tfy_triton_work/rt-abandoned-cart-leads-v1/artifacts/v1.25-triton/rt-abandoned-cart-leads-v1
+GCS=gs://jarvis_optio/jarvis-np/triton/rt-abandoned-cart-leads-v1
 
-ls -lh "$SRC/core-artifact/"*.pt
-ls -lh "$DST/config.pbtxt"
-du -sh "$DST/1/"*
+"$GC" storage cp --no-clobber \
+"$DST/config.pbtxt" "$GCS/config.pbtxt" && \
+
+"$GC" storage cp --recursive --no-clobber \
+"$DST/1/config" \
+"$DST/1/core-artifact" \
+"$DST/1/lookup" \
+"$DST/1/utils" \
+"$GCS/1/" && \
+
+"$GC" storage cp --no-clobber \
+"$DST/1/model.py" "$GCS/1/model.py" && \
+
+"$GC" storage cp --no-clobber \
+"$SRC/core-artifact/"*.pt \
+"$GCS/1/core-artifact/"

@@ -1,1 +1,3 @@
-Hi Sriram, /application1 on our DEV VM is at 99% utilization with only 5.2 GB available. Since we have multiple Triton images to build, can we get additional disk space or identify safe cleanup options?
+cat artifacts/v1.25/model-settings.json
+find artifacts/baseImage -type f
+find artifacts/v1.25 -name '*.py'

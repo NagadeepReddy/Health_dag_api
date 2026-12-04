@@ -1,5 +1,4 @@
-BUILD_TMP=$(mktemp -d /application/sajjna8/tfy_triton_work/.podman-tmp.XXXXXX)
-
-TMPDIR="$BUILD_TMP" podman pull nvcr.io/nvidia/tritonserver:24.09-py3
-
-df -h /application
+curl --proxy http://proxy.ebiz.verizon.com:80 \
+--noproxy "" --connect-timeout 10 --max-time 20 \
+-sS -o /dev/null -w 'HTTP: %{http_code}\n' \
+https://nvcr.io/v2/

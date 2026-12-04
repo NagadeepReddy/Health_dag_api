@@ -1,2 +1,3 @@
-git ls-files | grep -Ei 'sample|sanity|test|payload|load_input' | head -40
-df -h /application1
+grep -nE '^[A-Z_]+PAYLOAD|^if __name__' artifacts/v1.25/core-artifact/pipeline.py
+
+grep -nE 'predict_raw\(|^if __name__' artifacts/v1.25/core-artifact/pipeline_test.py | tail -20

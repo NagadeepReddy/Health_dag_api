@@ -1,1 +1,2 @@
-python3 -c "from google.cloud import storage; print('GCS SDK PASS')"
+/application1/google-cloud-sdk/bin/gcloud storage ls \
+gs://jarvis_optio/jarvis-np/triton/

@@ -1,6 +1,7 @@
-rsync -a \
+rsync -acni \
 --exclude='.ipynb_checkpoints' \
 --exclude='__pycache__' \
 artifacts/v1.25/lookup "$DST/1/"
 
-du -sh "$DST/1/lookup"
+git add -- "$DST/1/lookup/"
+git diff --cached --stat | tail -5

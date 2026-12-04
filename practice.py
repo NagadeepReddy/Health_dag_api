@@ -1,3 +1,2 @@
-cd /application1/sajjna8/tfy_triton_work/rt-aal-upg-lead-v1
-git status --short --branch
-git branch -a
+ls -la artifacts/v1.4
+ls -la ../aal_triton_stage/triton_repo/rt-aal-upg-leads-v1/

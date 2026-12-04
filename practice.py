@@ -1,3 +1,5 @@
-cd /application1/sajjna8/tfy_triton_work
-
-git clone -b development --single-branch https://gitlab.verizon.com/jarvis/jarvis_models/vcg-realtime-ssd/rt-abandoned-cart-leads-v1.git
+cd rt-abandoned-cart-leads-v1
+df -h /application1
+git status --short --branch
+ls -lh artifacts/
+ls -lh artifacts/v1.25/

@@ -1,1 +1,1 @@
-okay
+Hi Sriram, I checked Version 3, and it's still initializing with no pods or activities. I noticed `artifacts_download` was removed, but the startup command still references `$MODEL_PATH`, and the `download-models` init container configuration remains. Could this be contributing to the issue? I haven't made any changes.

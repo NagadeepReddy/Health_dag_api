@@ -1,4 +1,7 @@
-/application1/google-cloud-sdk/bin/gcloud storage ls \
-gs://jarvis_optio/jarvis-np/triton/rt-aal-upg-leads-v1/
+SRC=/application1/sajjna8/tfy_triton_work/rt-abandoned-cart-leads-v1/artifacts/v1.25
 
-df -h /application1
+DST=/application1/sajjna8/tfy_triton_work/rt-abandoned-cart-leads-v1/artifacts/v1.25-triton/rt-abandoned-cart-leads-v1
+
+ls -lh "$SRC/core-artifact/"*.pt
+ls -lh "$DST/config.pbtxt"
+du -sh "$DST/1/"*

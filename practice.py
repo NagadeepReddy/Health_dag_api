@@ -1,4 +1,8 @@
-curl --proxy http://proxy.ebiz.verizon.com:80 \
---noproxy "" --connect-timeout 10 --max-time 20 \
--sS -o /dev/null -w 'HTTP: %{http_code}\n' \
-https://nvcr.io/v2/
+HTTP_PROXY=http://proxy.ebiz.verizon.com:80 \
+HTTPS_PROXY=http://proxy.ebiz.verizon.com:80 \
+http_proxy=http://proxy.ebiz.verizon.com:80 \
+https_proxy=http://proxy.ebiz.verizon.com:80 \
+TMPDIR="$BUILD_TMP" \
+podman pull nvcr.io/nvidia/tritonserver:24.09-py3
+
+df -h /application

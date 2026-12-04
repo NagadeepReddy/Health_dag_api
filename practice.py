@@ -1,8 +1,9 @@
-DST=/application1/sajjna8/tfy_triton_work/rt-abandoned-cart-leads-v1/artifacts/v1.25-triton/rt-abandoned-cart-leads-v1
+if [ "$(df -Pk /application1 | awk 'NR==2 {print $4}')" -ge 10485760 ]; then
+    rsync -av --chmod=F644 \
+    artifacts/v1.25/core-artifact/*.pt \
+    "${DST:?DST not set}/1/core-artifact/"
+else
+    echo "Disk cleanup pending"
+fi
 
-test "$(whoami)" = sajjna8 && \
-test -f "$DST/1/model.py" && \
-find "$DST" -type d -exec chmod 755 {} + && \
-find "$DST/1" -type f -exec chmod 644 {} + && \
-chmod 644 "$DST/config.pbtxt" && \
-echo "Permissions PASS"
+df -h /application1

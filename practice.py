@@ -1,1 +1,1 @@
-du -sh /application1/sajjna8/* | sort -h
+Hi Sriram, /application1 on our DEV VM is at 99% utilization with only 5.2 GB available. Since we have multiple Triton images to build, can we get additional disk space or identify safe cleanup options?

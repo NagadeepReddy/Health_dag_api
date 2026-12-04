@@ -1,7 +1,7 @@
-mkdir -p artifacts/baseImage-triton
+git add -- artifacts/baseImage-triton/ \
+"$DST/1/config/" \
+"$DST/1/core-artifact/" \
+"$DST/1/utils/"
 
-cp -n ../abandoned_cart_image_build/{Dockerfile,requirements.txt} \
-artifacts/baseImage-triton/
-
-ls -lh artifacts/baseImage-triton/
-git status --short --branch
+git diff --cached --check
+git diff --cached --stat

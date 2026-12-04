@@ -1,1 +1,1 @@
-ienv-docker-np.oneartifactoryci.verizon.com/jarvis/nvidia/tritonserver:rt-aal-upg-leads-v1-triton
+history | grep -oE 'gs://[^[:space:]]+' | grep -i aal | sort -u

@@ -1,6 +1,9 @@
-DST="$PWD/artifacts/v1.25-triton/rt-abandoned-cart-leads-v1"
+chmod 755 "${DST:?}"
 
-ls -ld "$DST/1" "$DST/1/core-artifact"
+find "$DST/1" -type d -exec chmod 755 {} +
+find "$DST/1" -type f -exec chmod 644 {} +
+
+chmod 644 "$DST/config.pbtxt"
+
+ls -ld "$DST/1/core-artifact"
 ls -l "$DST/1/core-artifact/pipeline.py"
-
-getenforce

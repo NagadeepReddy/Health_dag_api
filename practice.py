@@ -1,2 +1,1 @@
-/application1/google-cloud-sdk/bin/gcloud storage ls \
-gs://jarvis_optio/jarvis-np/triton/
+namei -l /application1/google-cloud-sdk/bin/gcloud

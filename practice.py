@@ -1,3 +1,2 @@
-ls -lh ../aal_image_build/
-cat ../aal_image_build/Dockerfile
-df -h /application1
+cat ../aal_image_build/requirements.txt
+cat artifacts/baseImage/requirements.txt

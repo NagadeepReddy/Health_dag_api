@@ -1,9 +1,1 @@
-ienv-docker-np.oneartifactoryci.verizon.com/jarvis/nvidia/tritonserver:rt-abandoned-cart-leads-v1-triton
-
-
-
-gs://jarvis_optio/jarvis-np/triton/rt-abandoned-cart-leads-v1/
-
-
-
-Triton inference and sample DS parity passed. TFY deployment stuck at Initializing; no pods or applied K8s manifest.
+Also, Abandoned Carts Triton migration is completed locally, and sample DS parity passed. TFY deployment is showing the same initializing issue as AAL. Updated the tracker as well.

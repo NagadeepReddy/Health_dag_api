@@ -1,11 +1,11 @@
-python3 - <<'PY'
-import re
-from pathlib import Path
+DST=artifacts/v1.25-triton/rt-abandoned-cart-leads-v1
 
-p = Path("artifacts/v1.25")
-text = (p / "core-artifact/pipeline.py").read_text()
-files = set(re.findall(r'["\']file_name["\']\s*:\s*["\']([^"\']+)["\']', "\n".join(l for l in text.splitlines() if not l.lstrip().startswith("#"))))
-missing = sorted(f for f in files if not (p / "lookup" / f).is_file())
-print("Lookup files checked:", len(files))
-print("Missing files:", missing)
-PY
+rsync -av \
+--exclude='__pycache__' \
+--exclude='.ipynb_checkpoints' \
+--exclude='pipeline_test.py' \
+--exclude='*.pt' \
+artifacts/v1.25/{config,core-artifact,utils} \
+"$DST/1/"
+
+du -sh "$DST"

@@ -1,4 +1,8 @@
-sed -i '/^assert output\["jsonData"\]\["prediction"\]/a assert "propensityScore" in output["jsonData"]["prediction"]\nassert "decile" in output["jsonData"]["prediction"]' "$DST/test_triton_client.py"
+chmod 755 "$DST"
 
-git add -- "$DST/test_triton_client.py"
-tail -8 "$DST/test_triton_client.py"
+find "$DST/1" -type d -exec chmod 755 {} +
+find "$DST/1" -type f -exec chmod 644 {} +
+
+chmod 644 "$DST/config.pbtxt"
+
+df -h /application1

@@ -1,7 +1,7 @@
-git add -- artifacts/baseImage-triton/ \
-"$DST/1/config/" \
-"$DST/1/core-artifact/" \
-"$DST/1/utils/"
+git --no-pager diff --cached --check -- \
+artifacts/baseImage-triton/ \
+"$DST/1/model.py" \
+"$DST/config.pbtxt" \
+"$DST/test_triton_client.py"
 
-git diff --cached --check
-git diff --cached --stat
+df -h /application1

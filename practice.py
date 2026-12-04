@@ -1,3 +1,4 @@
-git ls-files artifacts/v1.25/core-artifact/*.pt
-git check-attr filter -- artifacts/v1.25/core-artifact/*.pt
-df -h /application1
+git add -- "$DST/config.pbtxt" "$DST/1/model.py" "$DST/test_triton_client.py"
+
+git diff --cached --check
+git diff --cached --stat

@@ -1,19 +1,8 @@
-python3 - <<'PY'
-from pathlib import Path
-import re
-
-src = Path("artifacts/baseImage/requirements.txt")
-dst = Path("artifacts/baseImage-triton/requirements.txt")
-
-text, count = re.subn(
-    r"^(torch|torchvision|torchaudio)==([\d.]+)$",
-    r"\1==\2+cpu",
-    src.read_text(),
-    flags=re.M
-)
-
-assert count == 3, "CPU dependency conversion failed"
-dst.write_text(text.rstrip() + "\n")
-print(dst.read_text())
-print("CPU REQUIREMENTS PASS")
-PY
+podman build --pull=never --layers=true \
+--build-arg HTTP_PROXY=http://proxy.ebiz.verizon.com:80 \
+--build-arg HTTPS_PROXY=http://proxy.ebiz.verizon.com:80 \
+--build-arg http_proxy=http://proxy.ebiz.verizon.com:80 \
+--build-arg https_proxy=http://proxy.ebiz.verizon.com:80 \
+-t localhost/rt-pzai-churn-v2-triton:v2.5 \
+/application/sajjna8/tfy_triton_work/rt-pzai-churn-v2/artifacts/baseImage-triton \
+&& df -h /application /tmp

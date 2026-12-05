@@ -1,5 +1,3 @@
-ls -lhR artifacts/sanityCheck/
+sed -n '1,55p' artifacts/sanityCheck/job.py
 
-grep -RnE \
-'sanity_input|sanity_output|predict|assert|compare' \
-artifacts/sanityCheck/
+tail -n 55 artifacts/sanityCheck/job.py

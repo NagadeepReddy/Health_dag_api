@@ -1,8 +1,10 @@
-GC=/application1/google-cloud-sdk/bin/gcloud
+GCS=gs://jarvis_optio/jarvis-np/triton/rt-pzai-bplan-v1
 
-SRC=/tmp/bplan-triton.kpsjhU/repo/artifacts/v1.116-triton/rt-pzai-bplan-v1
-
-test -f "$SRC/config.pbtxt" && \
-test -f "$SRC/1/model.py" && \
-"$GC" storage cp --recursive --no-clobber \
-"$SRC" gs://jarvis_optio/jarvis-np/triton/
+for f in config.pbtxt 1/model.py \
+1/core-artifact/base_model.pt \
+1/core-artifact/bplan_model.pt; do
+    (
+        set -o pipefail
+        "$GC" storage cat "$GCS/$f" | cmp -s "$SRC/$f" -
+    ) && echo "PASS: $f" || echo "FAIL: $f"
+done

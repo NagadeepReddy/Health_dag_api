@@ -1,7 +1,17 @@
-sed -n '833,920p' \
-artifacts/v1.116/core-artifact/pipeline.py
+SRC=artifacts/v1.116
 
-cat artifacts/baseImage/Dockerfile
+grep -nE '^(from |import |(ARTIFACT_PATH|CONFIG_DIRS|LOOKUP_DIRS|DEVICE)[[:space:]]*=)' \
+"$SRC/core-artifact/pipeline.py"
 
-ls -lh artifacts/v1.116/config/
-ls -lh artifacts/v1.116/utils/
+find "$SRC" -name config.py
+
+python3 - <<'PY'
+import json
+from pathlib import Path
+
+for f in Path("artifacts/v1.116/samples").glob("*.json"):
+    d = json.loads(f.read_text())
+    print(f.name, type(d).__name__)
+    if isinstance(d, dict):
+        print("Keys:", list(d))
+PY

@@ -1,12 +1,11 @@
 SRC=artifacts/v2.5
 
-cat "$SRC/Model.py"
+sed -n '1,90p' "$SRC/core-artifact/pipeline.py"
 
-ls -lh "$SRC/core-artifact/"
-ls -lh "$SRC/config/"
-ls -lh "$SRC/samples/"
-ls -lh artifacts/sanityCheck/
+sed -n '308,450p' "$SRC/core-artifact/pipeline.py"
 
-grep -RnE --include='*.py' \
-'def test_|assert |def load\(|def predict_raw\(|torch.load|joblib.load|from_pretrained' \
-"$SRC/core-artifact" artifacts/sanityCheck
+sed -n '1103,1250p' "$SRC/core-artifact/pipeline.py"
+
+cat artifacts/sanityCheck/job.py
+
+ls -lh "$SRC/utils/dependency-utils/"

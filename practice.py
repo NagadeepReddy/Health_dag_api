@@ -8,21 +8,34 @@ podman run --rm --pull=never \
 -e TRANSFORMERS_OFFLINE=1 \
 -e PYTHONDONTWRITEBYTECODE=1 \
 -v "$DST/1:/model:ro" \
--v "$DST/1/core-artifact/test_samples:/test-source:ro" \
---tmpfs /model/core-artifact/test_samples:rw,size=64m,mode=1777 \
--w /model/core-artifact \
 --entrypoint python3 \
 localhost/rt-pzai-bplan-v1-triton:v1.116 \
 -c '
-import os, sys, json, shutil, subprocess
+import os, sys, json, shutil, tempfile, subprocess
+from pathlib import Path
+
+src = Path("/model")
+tmp = Path(tempfile.mkdtemp(prefix="bplan-sanity-"))
+core = tmp / "core-artifact"
+core.mkdir()
+
+for p in src.iterdir():
+    if p.name != "core-artifact":
+        (tmp / p.name).symlink_to(p)
+
+for p in (src / "core-artifact").iterdir():
+    if p.name != "test_samples":
+        (core / p.name).symlink_to(p)
 
 shutil.copytree(
-    "/test-source", "test_samples",
-    dirs_exist_ok=True
+    src / "core-artifact/test_samples",
+    core / "test_samples",
+    copy_function=shutil.copyfile
 )
 
-with open("/model/model-settings.json") as f:
-    settings = json.load(f)
+settings = json.loads(
+    (src / "model-settings.json").read_text()
+)
 
 for k,v in settings["parameters"]["extra"].items():
     os.environ[k] = str(v)
@@ -36,10 +49,10 @@ for name in [
 ]:
     r = subprocess.run(
         [sys.executable, "test_samples/" + name],
-        capture_output=True, text=True
+        cwd=core, capture_output=True, text=True
     )
     print(name, "EXIT CODE:", r.returncode)
-    print("\n".join((r.stdout + r.stderr).splitlines()[-8:]))
+    print("\n".join((r.stdout+r.stderr).splitlines()[-8:]))
     if r.returncode:
         failed.append(name)
 

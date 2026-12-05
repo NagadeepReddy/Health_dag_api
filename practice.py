@@ -1,11 +1,8 @@
-BPLAN_TMP=$(mktemp -d /tmp/bplan-triton.XXXXXX)
+GC=/application1/google-cloud-sdk/bin/gcloud
 
-git clone --depth 1 --single-branch \
---no-checkout -b triton \
-https://gitlab.verizon.com/jarvis/jarvis_models/vcg-realtime-ssd/rt-pzai-bplan-v1.git \
-"$BPLAN_TMP/repo" && \
-cd "$BPLAN_TMP/repo" && \
-git sparse-checkout set --cone artifacts/v1.116-triton && \
-git checkout triton && \
-du -sh artifacts/v1.116-triton && \
-df -h /tmp
+SRC=/tmp/bplan-triton.kpsjhU/repo/artifacts/v1.116-triton/rt-pzai-bplan-v1
+
+test -f "$SRC/config.pbtxt" && \
+test -f "$SRC/1/model.py" && \
+"$GC" storage cp --recursive --no-clobber \
+"$SRC" gs://jarvis_optio/jarvis-np/triton/

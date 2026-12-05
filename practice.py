@@ -1,7 +1,11 @@
-git clone --depth 1 --single-branch \
---no-checkout -b development \
-https://gitlab.verizon.com/jarvis/jarvis_models/vcg-realtime-ssd/rt-pzai-channel-recommendation-v1.git && \
-cd rt-pzai-channel-recommendation-v1 && \
-git rev-parse HEAD && \
-git ls-tree --name-only HEAD:artifacts && \
+git sparse-checkout set --cone \
+artifacts/baseImage artifacts/v1.13 && \
+git checkout development && \
+git switch -c triton && \
+git status --short --branch && \
+ls -lh artifacts/v1.13/ && \
+cat artifacts/baseImage/requirements.txt && \
+cat artifacts/v1.13/model-settings.json && \
+find artifacts/v1.13 -type f \
+\( -iname '*test*' -o -iname '*sanity*' \) && \
 df -h /application

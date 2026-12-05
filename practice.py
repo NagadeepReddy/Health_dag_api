@@ -1,21 +1,19 @@
-mkdir -p artifacts/baseImage-triton
+python3 - <<'PY'
+from pathlib import Path
+import re
 
-sed -E \
-'s/^(torch|torchvision|torchaudio)==([0-9.]+)$/\1==\2+cpu/' \
-artifacts/baseImage/requirements.txt \
-> artifacts/baseImage-triton/requirements.txt
+src = Path("artifacts/baseImage/requirements.txt")
+dst = Path("artifacts/baseImage-triton/requirements.txt")
 
-cat > artifacts/baseImage-triton/Dockerfile <<'EOF'
-FROM nvcr.io/nvidia/tritonserver:24.09-py3
+text, count = re.subn(
+    r"^(torch|torchvision|torchaudio)==([\d.]+)$",
+    r"\1==\2+cpu",
+    src.read_text(),
+    flags=re.M
+)
 
-USER root
-
-COPY requirements.txt /tmp/requirements.txt
-
-RUN python3 -m pip install --no-cache-dir -r /tmp/requirements.txt
-
-USER 65532
-EOF
-
-cat artifacts/baseImage-triton/requirements.txt
-cat artifacts/baseImage-triton/Dockerfile
+assert count == 3, "CPU dependency conversion failed"
+dst.write_text(text.rstrip() + "\n")
+print(dst.read_text())
+print("CPU REQUIREMENTS PASS")
+PY

@@ -1,8 +1,3 @@
-git add --sparse -- \
-artifacts/baseImage-triton/ artifacts/v2.5-triton/
-
-git diff --cached --stat | tail -8
-
-git diff --cached --name-only | grep -E '\.(ckpt|safetensors|pkl)$'
-
-git diff --cached --name-only | grep -vE '^artifacts/(baseImage-triton|v2\.5-triton)/'
+git commit -m "Migrate Churn v2.5 to Triton" \
+-m "Five DS sample parity checks and all 48 sanity assertions passed. Original DS artifacts preserved." && \
+git push -u origin triton

@@ -1,24 +1,7 @@
-cd /application/sajjna8/tfy_triton_work/rt-pzai-churn-v2
+git add -- artifacts/baseImage-triton/ artifacts/v2.5-triton/
 
-(
-set -e
+git diff --cached --stat | tail -8
 
-SRC=artifacts/v2.5
-DST=artifacts/v2.5-triton/rt-pzai-churn-v2
+git diff --cached --name-only | grep -E '\.(ckpt|bin|safetensors|pkl|joblib)$'
 
-for d in config core-artifact lookup utils; do
-    diff -qr --exclude='__pycache__' \
-    --exclude='.ipynb_checkpoints' \
-    "$SRC/$d" "$DST/1/$d"
-    echo "PASS: $d"
-done
-
-cmp "$SRC/model-settings.json" \
-"$DST/1/model-settings.json"
-
-echo "MODEL SETTINGS PASS"
-
-echo "CHURN ARTIFACT INTEGRITY PASS"
-
-git status --short --branch
-)
+git diff --cached --name-only | grep -vE '^artifacts/(baseImage-triton|v2\.5-triton)/'

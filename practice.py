@@ -1,5 +1,9 @@
-cd /application/sajjna8/tfy_triton_work/rt-pzai-bplan-v1
+for v in v1.{105..116}; do
+    echo "=== $v ==="
+    git ls-tree HEAD "artifacts/$v/samples/sanity_input.json"
+    git ls-tree HEAD "artifacts/$v/samples/sanity_output.json"
+done
 
-git log -1 --format='%h %ai %s' -- artifacts/v1.116/samples/
-
-git rev-parse --is-shallow-repository
+git diff --stat \
+HEAD:artifacts/v1.115/core-artifact/pipeline.py \
+HEAD:artifacts/v1.116/core-artifact/pipeline.py

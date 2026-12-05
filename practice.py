@@ -1,27 +1,7 @@
-(
-set -e
-set -o pipefail
+cd /application/sajjna8/tfy_triton_work
 
-REPO=/application/sajjna8/tfy_triton_work/rt-pzai-channel-recommendation-v1
+df -h /application /tmp
 
-cd "$REPO"
-
-test "$(git rev-parse --show-toplevel)" = "$REPO"
-test "$(git branch --show-current)" = triton
-test "$(git rev-parse --short HEAD)" = "57a5b75"
-
-LOCAL=$(git rev-parse HEAD)
-REMOTE=$(git ls-remote --exit-code origin refs/heads/triton | awk '{print $1}')
-
-test "$LOCAL" = "$REMOTE"
-
-STATUS=$(git status --porcelain --untracked-files=all --ignored)
-test -z "$STATUS"
-
-cd ..
-rm -rf --one-file-system -- "$REPO"
-test ! -e "$REPO"
-
-echo "CHANNEL LOCAL CLEANUP PASS"
-df -h /application
-)
+git ls-remote --heads \
+https://gitlab.verizon.com/jarvis/jarvis_models/vcg-realtime-ssd/rt-pzai-churn-v2.git \
+development triton main

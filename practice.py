@@ -1,5 +1,3 @@
-hostname
-df -h /application1
-
-/application1/google-cloud-sdk/bin/gcloud storage ls \
-gs://jarvis_optio/jarvis-np/triton/
+command -v gcloud gsutil
+ls -ld /root/.config/gcloud 2>/dev/null
+df -h /application

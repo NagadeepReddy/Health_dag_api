@@ -1,17 +1,9 @@
-podman rm bplan-triton-test
-exit
+git add -- artifacts/baseImage-triton/ artifacts/v1.116-triton/
 
+git diff --cached --stat | tail -8
 
-cd /application/sajjna8/tfy_triton_work/rt-pzai-bplan-v1
+git diff --cached --name-only | grep -E '\.pt$'
 
-SRC=artifacts/v1.116
-DST=artifacts/v1.116-triton/rt-pzai-bplan-v1
+git diff --cached --name-only | grep -vE '^artifacts/(baseImage-triton|v1\.116-triton)/'
 
-for f in "$SRC/core-artifact/"*.pt; do
-    cmp -s "$f" "$DST/1/core-artifact/$(basename "$f")" \
-    && echo "PASS: $(basename "$f")" \
-    || echo "FAIL: $(basename "$f")"
-done
-
-git status --short --branch
 df -h /application

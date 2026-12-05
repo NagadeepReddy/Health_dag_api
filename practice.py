@@ -1,5 +1,5 @@
 podman exec -i channel-triton-test python3 - <<'PY'
-import ast, os, sys, json, copy
+import os, sys, json, ast, copy, torch
 import urllib.request
 from pathlib import Path
 
@@ -15,6 +15,16 @@ for k,v in settings["parameters"]["extra"].items():
 sys.path.insert(0, str(root / "core-artifact"))
 sys.path.insert(0, str(root / "utils/dependency-utils"))
 
+original = torch.nn.Module.load_state_dict
+
+def checked_load(self, *args, **kwargs):
+    result = original(self, *args, **kwargs)
+    print("Missing weights:", result.missing_keys)
+    print("Unexpected weights:", result.unexpected_keys)
+    return result
+
+torch.nn.Module.load_state_dict = checked_load
+
 from pipeline import pipeline
 p = pipeline()
 p.load()
@@ -27,28 +37,6 @@ opener = urllib.request.build_opener(
     urllib.request.ProxyHandler({})
 )
 
-def ds(body):
-    out = p.predict_raw(copy.deepcopy(body))
-    assert "error_msg" not in out
-    return json.loads(json.dumps(out["jsonData"]["prediction"]))
-
-def triton(body):
-    req = urllib.request.Request(
-        f"http://127.0.0.1:8000/v2/models/{name}/infer",
-        data=json.dumps({"inputs":[{
-            "name":"input_request",
-            "shape":[1],
-            "datatype":"BYTES",
-            "data":[json.dumps(body)]
-        }]}).encode(),
-        headers={"Content-Type":"application/json"}
-    )
-    with opener.open(req, timeout=120) as r:
-        print("INFERENCE HTTP:", r.status)
-        out = json.loads(json.load(r)["outputs"][0]["data"][0])
-    assert "error_msg" not in out
-    return out["jsonData"]["prediction"]
-
 for node in tree.body:
     if not isinstance(node, ast.Assign):
         continue
@@ -59,17 +47,27 @@ for node in tree.body:
             continue
 
         body = ast.literal_eval(node.value)
-        a, b = ds(body), ds(body)
-        c, d = triton(body), triton(body)
+        expected = p.predict_raw(copy.deepcopy(body))
+
+        req = urllib.request.Request(
+            f"http://127.0.0.1:8000/v2/models/{name}/infer",
+            data=json.dumps({"inputs":[{
+                "name":"input_request",
+                "shape":[1],
+                "datatype":"BYTES",
+                "data":[json.dumps(body)]
+            }]}).encode(),
+            headers={"Content-Type":"application/json"}
+        )
+
+        with opener.open(req, timeout=120) as r:
+            actual = json.loads(
+                json.load(r)["outputs"][0]["data"][0]
+            )
 
         print("\nCASE:", t.id)
-        print("DS repeat match:", a == b)
-        print("Triton repeat match:", c == d)
-        print("DS vs Triton:", a == c)
-        print("Differing fields:", [
-            k for k in sorted(set(a) | set(c))
-            if k not in a or k not in c or a[k] != c[k]
-        ])
-        print("DS isNewRcmd:", a.get("isNewRcmd"))
-        print("Triton isNewRcmd:", c.get("isNewRcmd"))
+        print("DS channels:",
+              expected["jsonData"]["prediction"]["channels"])
+        print("Triton channels:",
+              actual["jsonData"]["prediction"]["channels"])
 PY

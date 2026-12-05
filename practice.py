@@ -1,17 +1,16 @@
 SRC=artifacts/v1.116
+DST=artifacts/v1.116-triton/rt-pzai-bplan-v1
 
-grep -nE '^(from |import |(ARTIFACT_PATH|CONFIG_DIRS|LOOKUP_DIRS|DEVICE)[[:space:]]*=)' \
-"$SRC/core-artifact/pipeline.py"
-
-find "$SRC" -name config.py
-
-python3 - <<'PY'
-import json
-from pathlib import Path
-
-for f in Path("artifacts/v1.116/samples").glob("*.json"):
-    d = json.loads(f.read_text())
-    print(f.name, type(d).__name__)
-    if isinstance(d, dict):
-        print("Keys:", list(d))
-PY
+git sparse-checkout add artifacts/v1.116-triton artifacts/baseImage-triton && \
+mkdir -p "$DST/1" artifacts/baseImage-triton && \
+rsync -a --chmod=D755,F644 \
+--exclude='__pycache__' \
+--exclude='.ipynb_checkpoints' \
+"$SRC/config" \
+"$SRC/core-artifact" \
+"$SRC/lookup" \
+"$SRC/utils" \
+"$SRC/model-settings.json" \
+"$DST/1/" && \
+du -sh "$DST" && \
+df -h /application

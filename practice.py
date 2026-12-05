@@ -1,28 +1,7 @@
-(
-set -e
+git add -- artifacts/baseImage-triton/ artifacts/v1.13-triton/
 
-cd /application/sajjna8/tfy_triton_work/rt-pzai-channel-recommendation-v1
+git diff --cached --stat | tail -8
 
-SRC=artifacts/v1.13
-DST=artifacts/v1.13-triton/rt-pzai-channel-recommendation-v1
+git diff --cached --name-only | grep -E '\.pt$'
 
-for d in config core-artifact lookup utils; do
-    diff -qr -x '__pycache__' -x '.ipynb_checkpoints' \
-    "$SRC/$d" "$DST/1/$d"
-    echo "PASS: $d"
-done
-
-cmp "$SRC/model-settings.json" "$DST/1/model-settings.json"
-echo "MODEL SETTINGS PASS"
-
-git diff --exit-code HEAD -- artifacts/v1.13 artifacts/baseImage
-
-if grep -nE 'manual_seed|random.seed' "$DST/1/model.py"; then
-    echo "FAIL: Test seed found in final adapter"
-    exit 1
-fi
-
-echo "ARTIFACT INTEGRITY PASS"
-
-git status --short --branch
-)
+git diff --cached --name-only | grep -vE '^artifacts/(baseImage-triton|v1\.13-triton)/'

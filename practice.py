@@ -1,10 +1,6 @@
-git status --short --branch
+sed -n '20,180p' artifacts/v1.116/Model.py
 
-cat artifacts/baseImage/requirements.txt
+ls -lh artifacts/v1.116/core-artifact/
 
-cat artifacts/v1.116/model-settings.json
-
-grep -nE '^(class |[[:space:]]+def |from |import )' \
-artifacts/v1.116/Model.py
-
-ls -lh artifacts/v1.116/samples/
+grep -nE 'def (load|predict_raw|__init__)' \
+artifacts/v1.116/core-artifact/pipeline.py

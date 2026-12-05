@@ -1,11 +1,11 @@
-SRC=artifacts/v1.13
+SRC=artifacts/v1.13/core-artifact
 
-cat "$SRC/Model.py"
+cat "$SRC/config.py"
 
-ls -lh "$SRC/core-artifact/"
+grep -nE '^(class |def |    def (load|predict_raw|loadModel|loadLookup))' \
+"$SRC/pipeline.py"
 
-sed -n '1,100p' "$SRC/core-artifact/pipeline_test.py"
+grep -nE '^(class |def |[A-Z_]+_PAYLOAD|if __name__)|assert |\.predict_raw\(' \
+"$SRC/pipeline_test.py"
 
-tail -n 60 "$SRC/core-artifact/pipeline_test.py"
-
-du -sh "$SRC"
+ls -lh artifacts/v1.13/config/

@@ -1,7 +1,19 @@
-SRC=artifacts/v1.116
+python3 - <<'PY'
+import json, re
+from pathlib import Path
 
-grep -RnE --include='*.py' \
-'\.now\(|\.today\(|\.utcnow\(|date\.today|time\.time\(|random\.|manual_seed|current_date|currentDate' \
-"$SRC/core-artifact/pipeline.py" \
-"$SRC/core-artifact/helper" \
-"$SRC/utils"
+p = Path("artifacts/v1.116/samples")
+
+for name, section in [
+    ("sanity_input.json", "serviceHeader"),
+    ("sanity_output.json", "transactionMetadata")
+]:
+    d = json.loads((p/name).read_text())
+    dates = re.findall(
+        r"\b\d{4}-\d{2}-\d{2}\b",
+        json.dumps(d.get(section, {}))
+    )
+    print(name, "Dates:", sorted(set(dates)))
+PY
+
+git log -1 --format='%h %ai %s' -- artifacts/v1.116/samples/

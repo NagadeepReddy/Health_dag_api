@@ -1,4 +1,20 @@
-ienv-docker-np.oneartifactoryci.verizon.com/jarvis/nvidia/tritonserver:rt-pzai-channel-recommendation-v1-triton
+(
+set -e
 
+REPO=/tmp/channel-triton.HeLQtJ/repo
 
-	gs://jarvis_optio/jarvis-np/triton/rt-pzai-channel-recommendation-v1/
+cd "$REPO"
+
+test "$(git rev-parse --short HEAD)" = "57a5b75"
+
+STATUS=$(git status --porcelain --untracked-files=all --ignored)
+test -z "$STATUS"
+
+cd /tmp
+
+rm -rf --one-file-system -- "$REPO"
+rmdir /tmp/channel-triton.HeLQtJ
+
+echo "CHANNEL TEMP CLEANUP PASS"
+df -h /tmp
+)

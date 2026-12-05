@@ -1,6 +1,5 @@
-cd /application/sajjna8/tfy_triton_work/rt-pzai-bplan-v1
+T=artifacts/v1.116/core-artifact/test_samples
 
-git --no-pager diff \
-HEAD:artifacts/v1.114/core-artifact/pipeline.py \
-HEAD:artifacts/v1.116/core-artifact/pipeline.py |
-grep -iE -C 5 'travelpass|B811|B812|4359|4361|2622'
+grep -nE -i '4359|4361|2622|B811|B812|expected|scenario' \
+"$T/test_travelpass_flat_tiers.py" \
+"$T/test_travelers_plus_bundle.py"

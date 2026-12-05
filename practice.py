@@ -12,7 +12,8 @@ podman run --rm --pull=never \
 --entrypoint python3 \
 localhost/rt-pzai-bplan-v1-triton:v1.116 \
 -c '
-import os, sys, json, runpy
+import os, sys, json, subprocess
+from pathlib import Path
 
 with open("/model/model-settings.json") as f:
     settings = json.load(f)
@@ -20,11 +21,23 @@ with open("/model/model-settings.json") as f:
 for k,v in settings["parameters"]["extra"].items():
     os.environ[k] = str(v)
 
-sys.path.insert(0, "/model/utils/dependency-utils")
-sys.path.insert(0, "/model/core-artifact")
+os.environ["PYTHONPATH"] = "/model/core-artifact:/model/utils/dependency-utils"
 
-runpy.run_path(
-    "test_samples/test_apple_tv_music_perks.py",
-    run_name="__main__"
-)
+failed = []
+for p in sorted(Path("test_samples").glob("test_*.py")):
+    if p.name == "test_apple_tv_music_perks.py":
+        continue
+    r = subprocess.run(
+        [sys.executable, str(p)],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True
+    )
+    print(p.name, "EXIT CODE:", r.returncode, flush=True)
+    print("\n".join(r.stdout.splitlines()[-5:]), flush=True)
+    if r.returncode != 0:
+        failed.append(p.name)
+
+print("FAILED SCRIPTS:", failed)
+sys.exit(bool(failed))
 '

@@ -1,9 +1,10 @@
-if STATUS=$(git status --porcelain) && [ -z "$STATUS" ]; then
-    git sparse-checkout set --cone \
-    artifacts/baseImage \
-    artifacts/sanityCheck \
-    artifacts/v1.116 &&
-    df -h /application
-else
-    echo "STOP: Check Git status"
-fi
+git status --short --branch
+
+cat artifacts/baseImage/requirements.txt
+
+cat artifacts/v1.116/model-settings.json
+
+grep -nE '^(class |[[:space:]]+def |from |import )' \
+artifacts/v1.116/Model.py
+
+ls -lh artifacts/v1.116/samples/

@@ -1,1 +1,1 @@
-ienv-docker-np.oneartifactoryci.verizon.com/jarvis/nvidia/tritonserver:rt-pzai-bplan-v1-triton
+Triton inference and fresh DS parity passed. Saved sanity mismatch. TFY on hold.

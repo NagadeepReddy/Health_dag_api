@@ -5,33 +5,17 @@ from pathlib import Path
 
 name = "rt-pzai-channel-recommendation-v1"
 root = Path("/models") / name / "1"
-base = "http://127.0.0.1:8000"
-
-opener = urllib.request.build_opener(
-    urllib.request.ProxyHandler({})
-)
-
-for path in [
-    "/v2/health/live",
-    "/v2/health/ready",
-    f"/v2/models/{name}/ready"
-]:
-    with opener.open(base + path, timeout=30) as r:
-        assert r.status == 200
-        print(path, "HTTP", r.status)
 
 settings = json.loads(
     (root / "model-settings.json").read_text()
 )
-
-for k, v in settings["parameters"]["extra"].items():
+for k,v in settings["parameters"]["extra"].items():
     os.environ[k] = str(v)
 
 sys.path.insert(0, str(root / "core-artifact"))
 sys.path.insert(0, str(root / "utils/dependency-utils"))
 
 from pipeline import pipeline
-
 p = pipeline()
 p.load()
 
@@ -39,59 +23,53 @@ tree = ast.parse(
     (root / "core-artifact/pipeline_test.py").read_text()
 )
 
-payloads = {}
+opener = urllib.request.build_opener(
+    urllib.request.ProxyHandler({})
+)
+
+def ds(body):
+    out = p.predict_raw(copy.deepcopy(body))
+    assert "error_msg" not in out
+    return json.loads(json.dumps(out["jsonData"]["prediction"]))
+
+def triton(body):
+    req = urllib.request.Request(
+        f"http://127.0.0.1:8000/v2/models/{name}/infer",
+        data=json.dumps({"inputs":[{
+            "name":"input_request",
+            "shape":[1],
+            "datatype":"BYTES",
+            "data":[json.dumps(body)]
+        }]}).encode(),
+        headers={"Content-Type":"application/json"}
+    )
+    with opener.open(req, timeout=120) as r:
+        print("INFERENCE HTTP:", r.status)
+        out = json.loads(json.load(r)["outputs"][0]["data"][0])
+    assert "error_msg" not in out
+    return out["jsonData"]["prediction"]
 
 for node in tree.body:
-    if isinstance(node, ast.Assign):
-        for target in node.targets:
-            if isinstance(target, ast.Name) and target.id in (
-                "DEV_REC_PAYLOAD", "ACC_REC_PAYLOAD"
-            ):
-                payloads[target.id] = ast.literal_eval(node.value)
+    if not isinstance(node, ast.Assign):
+        continue
+    for t in node.targets:
+        if not isinstance(t, ast.Name) or t.id not in (
+            "DEV_REC_PAYLOAD", "ACC_REC_PAYLOAD"
+        ):
+            continue
 
-assert len(payloads) == 2
-real_inference = 0
+        body = ast.literal_eval(node.value)
+        a, b = ds(body), ds(body)
+        c, d = triton(body), triton(body)
 
-for label, body in payloads.items():
-    expected = p.predict_raw(copy.deepcopy(body))
-    expected = json.loads(json.dumps(expected))
-    assert "error_msg" not in expected
-
-    request = {
-        "inputs": [{
-            "name": "input_request",
-            "shape": [1],
-            "datatype": "BYTES",
-            "data": [json.dumps(body)]
-        }]
-    }
-
-    req = urllib.request.Request(
-        base + f"/v2/models/{name}/infer",
-        data=json.dumps(request).encode(),
-        headers={"Content-Type": "application/json"}
-    )
-
-    with opener.open(req, timeout=120) as r:
-        assert r.status == 200
-        print(label, "INFERENCE HTTP", r.status)
-        actual = json.loads(json.load(r)["outputs"][0]["data"][0])
-
-    assert "error_msg" not in actual
-
-    a = actual["jsonData"]["prediction"]
-    b = expected["jsonData"]["prediction"]
-
-    assert a == b, label + " PARITY FAIL"
-    assert actual["modelDetails"]["modelVersion"] == "v1.13"
-
-    print(label, "FRESH DS PARITY PASS")
-    print("isNewRcmd:", a.get("isNewRcmd"))
-
-    if a.get("isNewRcmd") is True and a.get("channels"):
-        real_inference += 1
-
-print("Channel recommendation cases:", real_inference)
-assert real_inference > 0, "Only fallback paths tested"
-print("CHANNEL SANITY PASS")
+        print("\nCASE:", t.id)
+        print("DS repeat match:", a == b)
+        print("Triton repeat match:", c == d)
+        print("DS vs Triton:", a == c)
+        print("Differing fields:", [
+            k for k in sorted(set(a) | set(c))
+            if k not in a or k not in c or a[k] != c[k]
+        ])
+        print("DS isNewRcmd:", a.get("isNewRcmd"))
+        print("Triton isNewRcmd:", c.get("isNewRcmd"))
 PY

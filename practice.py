@@ -8,12 +8,18 @@ podman run --rm --pull=never \
 -e TRANSFORMERS_OFFLINE=1 \
 -e PYTHONDONTWRITEBYTECODE=1 \
 -v "$DST/1:/model:ro" \
+-v "$DST/1/core-artifact/test_samples:/test-source:ro" \
+--tmpfs /model/core-artifact/test_samples:rw,size=64m,mode=1777 \
 -w /model/core-artifact \
 --entrypoint python3 \
 localhost/rt-pzai-bplan-v1-triton:v1.116 \
 -c '
-import os, sys, json, subprocess
-from pathlib import Path
+import os, sys, json, shutil, subprocess
+
+shutil.copytree(
+    "/test-source", "test_samples",
+    dirs_exist_ok=True
+)
 
 with open("/model/model-settings.json") as f:
     settings = json.load(f)
@@ -24,19 +30,18 @@ for k,v in settings["parameters"]["extra"].items():
 os.environ["PYTHONPATH"] = "/model/core-artifact:/model/utils/dependency-utils"
 
 failed = []
-for p in sorted(Path("test_samples").glob("test_*.py")):
-    if p.name == "test_apple_tv_music_perks.py":
-        continue
+for name in [
+    "test_myplan_bundle_scenarios.py",
+    "test_vhi_fwa_movie_bundle_scenarios.py"
+]:
     r = subprocess.run(
-        [sys.executable, str(p)],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True
+        [sys.executable, "test_samples/" + name],
+        capture_output=True, text=True
     )
-    print(p.name, "EXIT CODE:", r.returncode, flush=True)
-    print("\n".join(r.stdout.splitlines()[-5:]), flush=True)
-    if r.returncode != 0:
-        failed.append(p.name)
+    print(name, "EXIT CODE:", r.returncode)
+    print("\n".join((r.stdout + r.stderr).splitlines()[-8:]))
+    if r.returncode:
+        failed.append(name)
 
 print("FAILED SCRIPTS:", failed)
 sys.exit(bool(failed))

@@ -1,13 +1,16 @@
-hostname
+(
+set -e
 
-CHANNEL_TMP=$(mktemp -d /tmp/channel-triton.XXXXXX)
+GC=/application1/google-cloud-sdk/bin/gcloud
+NAME=rt-pzai-channel-recommendation-v1
+SRC=/tmp/channel-triton.HeLQtJ/repo/artifacts/v1.13-triton/$NAME
+GCS=gs://jarvis_optio/jarvis-np/triton
 
-git clone --depth 1 --single-branch \
---no-checkout -b triton \
-https://gitlab.verizon.com/jarvis/jarvis_models/vcg-realtime-ssd/rt-pzai-channel-recommendation-v1.git \
-"$CHANNEL_TMP/repo" && \
-cd "$CHANNEL_TMP/repo" && \
-git sparse-checkout set --cone artifacts/v1.13-triton && \
-git checkout triton && \
-git rev-parse --short HEAD && \
-du -sh artifacts/v1.13-triton
+test -f "$SRC/config.pbtxt"
+test -f "$SRC/1/model.py"
+
+"$GC" storage cp --recursive --no-clobber \
+"$SRC" "$GCS/"
+
+echo "CHANNEL GCS UPLOAD PASS"
+)

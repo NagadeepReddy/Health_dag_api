@@ -1,7 +1,5 @@
-GCS_TOOLS=/application/sajjna8/tfy_triton_work/gcs_tools
-
-export CLOUDSDK_CONFIG="$GCS_TOOLS/gcloud-config"
-
-GC="$GCS_TOOLS/google-cloud-sdk/bin/gcloud"
-
-"$GC" auth list --filter=status:ACTIVE --format='value(status)'
+if [ -r /application1/service_account.json ]; then
+    echo "KEY AVAILABLE"
+else
+    echo "KEY NOT AVAILABLE OR NOT READABLE"
+fi

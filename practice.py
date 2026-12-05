@@ -1,32 +1,22 @@
 DST="$PWD/artifacts/v1.116-triton/rt-pzai-bplan-v1"
 
-podman run --rm --pull=never --network none \
---cpus=2 --memory=6g --user 65532 \
+podman run -d --pull=never \
+--name bplan-triton-test \
+--network none --cpus=2 --memory=6g \
+--shm-size=256m --user 65532 \
 -e HF_HOME=/tmp/hf-cache \
 -e HF_HUB_OFFLINE=1 \
 -e TRANSFORMERS_OFFLINE=1 \
 -e PYTHONDONTWRITEBYTECODE=1 \
--v "${DST:?}/1:/model:ro" \
---entrypoint python3 \
+-v "${DST:?}:/models/rt-pzai-bplan-v1:ro" \
+--entrypoint tritonserver \
 localhost/rt-pzai-bplan-v1-triton:v1.116 \
--c '
-import os, sys, json
-import torch, transformers, numpy, pandas
-import faiss, sklearn, sentencepiece, einops
-print("DEPENDENCIES PASS")
+--model-repository=/models \
+--allow-grpc=false \
+--allow-metrics=false \
+--http-address=127.0.0.1
 
-with open("/model/model-settings.json") as f:
-    settings = json.load(f)
 
-for k, v in settings["parameters"]["extra"].items():
-    os.environ[k] = str(v)
 
-sys.path.insert(0, "/model/core-artifact")
-sys.path.insert(0, "/model/utils/dependency-utils")
 
-from pipeline import pipeline
-p = pipeline()
-p.load()
-assert p.loaded
-print("MODEL LOAD PASS")
-'
+podman logs --tail 40 bplan-triton-test

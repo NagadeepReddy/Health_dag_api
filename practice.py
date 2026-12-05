@@ -1,4 +1,5 @@
-git -c gc.auto=0 commit \
--m "Prepare BPLAN v1.116 Triton migration" \
--m "Fresh DS parity passed; saved sanity output mismatch pending investigation." && \
-git -c gc.auto=0 push -u origin triton
+IMAGE=ienv-docker-np.oneartifactoryci.verizon.com/jarvis/nvidia/tritonserver:rt-pzai-bplan-v1-triton
+
+podman tag \
+localhost/rt-pzai-bplan-v1-triton:v1.116 \
+"$IMAGE" && podman push "$IMAGE"

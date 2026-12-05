@@ -1,20 +1,20 @@
-sed 's/^torch==2\.9\.1$/torch==2.9.1+cpu/' \
-artifacts/baseImage/requirements.txt \
-> artifacts/baseImage-triton/requirements.txt
+cd /application/sajjna8/tfy_triton_work/rt-pzai-bplan-v1
 
-cat > artifacts/baseImage-triton/Dockerfile <<'EOF'
-FROM nvcr.io/nvidia/tritonserver:24.09-py3
+if podman image exists nvcr.io/nvidia/tritonserver:24.09-py3 &&
+[ "$(df -Pk /application | awk 'NR==2 {print $4}')" -ge 12582912 ]; then
 
-USER root
+    BUILD_TMP=$(mktemp -d /application/sajjna8/tfy_triton_work/.bplan-tmp.XXXXXX) && \
+    HTTP_PROXY=http://proxy.ebiz.verizon.com:80 \
+    HTTPS_PROXY=http://proxy.ebiz.verizon.com:80 \
+    http_proxy=http://proxy.ebiz.verizon.com:80 \
+    https_proxy=http://proxy.ebiz.verizon.com:80 \
+    TMPDIR="$BUILD_TMP" \
+    podman build --pull=never --layers=true \
+    -t localhost/rt-pzai-bplan-v1-triton:v1.116 \
+    artifacts/baseImage-triton
 
-COPY requirements.txt /tmp/bplan-requirements.txt
-
-RUN python3 -m pip install --no-cache-dir -r /tmp/bplan-requirements.txt
-
-USER 65532
-EOF
-
-cat artifacts/baseImage-triton/requirements.txt
-cat artifacts/baseImage-triton/Dockerfile
+else
+    echo "STOP: Insufficient disk or missing base image"
+fi
 
 df -h /application

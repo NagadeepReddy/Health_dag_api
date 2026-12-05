@@ -1,18 +1,13 @@
-(
-set -e
-cd "$CHANNEL_TMP/repo"
-test "$(git rev-parse --short HEAD)" = "57a5b75"
-STATUS=$(git status --porcelain --untracked-files=all --ignored)
-test -z "$STATUS"
+hostname
 
-case "$CHANNEL_TMP" in
-    /tmp/channel-triton.??????)
-        cd /tmp
-        rm -rf --one-file-system -- "$CHANNEL_TMP"
-        ;;
-    *) exit 1 ;;
-esac
+CHANNEL_TMP=$(mktemp -d /tmp/channel-triton.XXXXXX)
 
-echo "TEMP CLEANUP PASS"
-df -h /tmp
-)
+git clone --depth 1 --single-branch \
+--no-checkout -b triton \
+https://gitlab.verizon.com/jarvis/jarvis_models/vcg-realtime-ssd/rt-pzai-channel-recommendation-v1.git \
+"$CHANNEL_TMP/repo" && \
+cd "$CHANNEL_TMP/repo" && \
+git sparse-checkout set --cone artifacts/v1.13-triton && \
+git checkout triton && \
+git rev-parse --short HEAD && \
+du -sh artifacts/v1.13-triton

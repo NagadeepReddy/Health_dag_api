@@ -1,58 +1,52 @@
-podman exec -i channel-triton-test python3 - <<'PY'
-import os, sys, json, ast, copy, gc, random
-import torch
-import numpy as np
+(
+set -e
+
+NAME=rt-pzai-channel-recommendation-v1
+DST=/application/sajjna8/tfy_triton_work/$NAME/artifacts/v1.13-triton/$NAME
+
+TESTDIR=$(mktemp -d /tmp/channel-seed.XXXXXX)
+
+python3 - "$DST/1/model.py" "$TESTDIR/model.py" <<'PY'
+import sys
 from pathlib import Path
 
-root = Path("/models/rt-pzai-channel-recommendation-v1/1")
+code = Path(sys.argv[1]).read_text()
+target = "        self.pipeline = pipeline()"
 
-settings = json.loads(
-    (root / "model-settings.json").read_text()
-)
-for k,v in settings["parameters"]["extra"].items():
-    os.environ[k] = str(v)
+assert code.count(target) == 1
 
-sys.path.insert(0, str(root / "core-artifact"))
-sys.path.insert(0, str(root / "utils/dependency-utils"))
+code = code.replace(target, """        import torch
+        import random
+        torch.manual_seed(11)
+        np.random.seed(11)
+        random.seed(11)
+        self.pipeline = pipeline()""")
 
-from pipeline import pipeline
-
-tree = ast.parse(
-    (root / "core-artifact/pipeline_test.py").read_text()
-)
-
-payloads = {}
-for node in tree.body:
-    if isinstance(node, ast.Assign):
-        for t in node.targets:
-            if isinstance(t, ast.Name) and t.id in (
-                "DEV_REC_PAYLOAD", "ACC_REC_PAYLOAD"
-            ):
-                payloads[t.id] = ast.literal_eval(node.value)
-
-assert len(payloads) == 2
-results = []
-
-for seed in [11, 22, 11]:
-    torch.manual_seed(seed)
-    np.random.seed(seed)
-    random.seed(seed)
-
-    p = pipeline()
-    p.load()
-
-    result = {}
-    for label, body in payloads.items():
-        out = p.predict_raw(copy.deepcopy(body))
-        pred = out["jsonData"]["prediction"]
-        assert pred["isNewRcmd"] is True
-        result[label] = pred["channels"]
-        print("Seed:", seed, label, pred["channels"])
-
-    results.append(result)
-    del p
-    gc.collect()
-
-print("Different seed match:", results[0] == results[1])
-print("Same seed match:", results[0] == results[2])
+compile(code, "model.py", "exec")
+Path(sys.argv[2]).write_text(code)
+print("TEST-ONLY SEEDED ADAPTER PASS")
 PY
+
+chmod 644 "$TESTDIR/model.py"
+
+podman stop channel-triton-test
+
+podman run -d --pull=never \
+--name channel-seeded-test \
+--network none --cpus=2 --memory=6g \
+--shm-size=256m --user 65532 \
+-e HF_HOME=/tmp/hf-cache \
+-e HF_HUB_OFFLINE=1 \
+-e TRANSFORMERS_OFFLINE=1 \
+-e PYTHONDONTWRITEBYTECODE=1 \
+-v "$DST:/models/$NAME:ro" \
+-v "$TESTDIR/model.py:/models/$NAME/1/model.py:ro" \
+--entrypoint tritonserver \
+localhost/rt-pzai-channel-recommendation-v1-triton:v1.13 \
+--model-repository=/models \
+--allow-grpc=false \
+--allow-metrics=false \
+--http-address=127.0.0.1
+
+echo "Temporary test directory: $TESTDIR"
+)

@@ -1,5 +1,5 @@
-cd /application/sajjna8/tfy_triton_work/rt-pzai-bplan-v1
+ls -lhR artifacts/sanityCheck/
 
-git rev-parse HEAD^
-
-git ls-remote origin refs/heads/development
+grep -RnE \
+'sanity_input|sanity_output|predict|assert|compare' \
+artifacts/sanityCheck/

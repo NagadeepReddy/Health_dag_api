@@ -1,9 +1,22 @@
-PROXY=http://proxy.ebiz.verizon.com:80
+DST=/application/sajjna8/tfy_triton_work/rt-pzai-channel-recommendation-v1/artifacts/v1.13-triton/rt-pzai-channel-recommendation-v1
 
-HTTP_PROXY="$PROXY" HTTPS_PROXY="$PROXY" \
-http_proxy="$PROXY" https_proxy="$PROXY" \
-podman build --pull=never --layers=true \
---http-proxy=true \
--t localhost/rt-pzai-channel-recommendation-v1-triton:v1.13 \
-/application/sajjna8/tfy_triton_work/rt-pzai-channel-recommendation-v1/artifacts/baseImage-triton \
-&& df -h /application
+podman run -d --pull=never \
+--name channel-triton-test \
+--network none --cpus=2 --memory=6g \
+--shm-size=256m --user 65532 \
+-e HF_HOME=/tmp/hf-cache \
+-e HF_HUB_OFFLINE=1 \
+-e TRANSFORMERS_OFFLINE=1 \
+-e PYTHONDONTWRITEBYTECODE=1 \
+-v "$DST:/models/rt-pzai-channel-recommendation-v1:ro" \
+--entrypoint tritonserver \
+localhost/rt-pzai-channel-recommendation-v1-triton:v1.13 \
+--model-repository=/models \
+--allow-grpc=false \
+--allow-metrics=false \
+--http-address=127.0.0.1
+
+
+
+
+podman logs --tail 50 channel-triton-test

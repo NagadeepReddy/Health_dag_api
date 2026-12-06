@@ -1,15 +1,16 @@
-hostname
-df -h /tmp
+(
+set -e
 
-CHURN_TMP=$(mktemp -d /tmp/churn-triton.XXXXXX)
+GC=/application1/google-cloud-sdk/bin/gcloud
 
-git clone --depth 1 --single-branch \
---no-checkout -b triton \
-https://gitlab.verizon.com/jarvis/jarvis_models/vcg-realtime-ssd/rt-pzai-churn-v2.git \
-"$CHURN_TMP/repo" && \
-cd "$CHURN_TMP/repo" && \
-git sparse-checkout set --cone artifacts/v2.5-triton && \
-git checkout triton && \
-git rev-parse --short HEAD && \
-du -sh artifacts/v2.5-triton && \
-df -h /tmp
+SRC=/tmp/churn-triton.ayEnzX/repo/artifacts/v2.5-triton/rt-pzai-churn-v2
+
+GCS=gs://jarvis_optio/jarvis-np/triton
+
+test -f "$SRC/config.pbtxt"
+test -f "$SRC/1/model.py"
+
+"$GC" storage cp --recursive --no-clobber "$SRC" "$GCS/"
+
+echo "CHURN GCS UPLOAD PASS"
+)
